@@ -1,0 +1,221 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Courier New', monospace;
+    background: linear-gradient(135deg, #0a0a0a 0%, #1a0a2e 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    color: #fff;
+    overflow: hidden;
+}
+
+.container {
+    text-align: center;
+    position: relative;
+}
+
+.title {
+    font-size: 3rem;
+    font-weight: bold;
+    color: #00ff88;
+    text-shadow: 
+        0 0 10px #00ff88,
+        0 0 20px #00ff88,
+        0 0 30px #00ff88,
+        0 0 40px #00ff88;
+    margin-bottom: 20px;
+    letter-spacing: 8px;
+    animation: glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+    from {
+        text-shadow: 
+            0 0 10px #00ff88,
+            0 0 20px #00ff88,
+            0 0 30px #00ff88;
+    }
+    to {
+        text-shadow: 
+            0 0 20px #00ff88,
+            0 0 30px #00ff88,
+            0 0 40px #00ff88,
+            0 0 50px #00ff88;
+    }
+}
+
+.score-container {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-bottom: 20px;
+}
+
+.score-label,
+.high-score-label {
+    font-size: 0.9rem;
+    color: #ff00ff;
+    text-shadow: 0 0 10px #ff00ff;
+}
+
+.score,
+.high-score {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #00ffff;
+    text-shadow: 0 0 10px #00ffff;
+}
+
+#gameCanvas {
+    border: 3px solid #00ff88;
+    box-shadow: 
+        0 0 20px #00ff88,
+        inset 0 0 20px rgba(0, 255, 136, 0.1);
+    background: #0a0a0a;
+    display: block;
+    margin: 0 auto;
+    border-radius: 10px;
+}
+
+.start-screen,
+.game-over-screen {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(10, 10, 26, 0.95);
+    padding: 40px;
+    border-radius: 20px;
+    border: 2px solid #ff00ff;
+    box-shadow: 
+        0 0 30px #ff00ff,
+        inset 0 0 20px rgba(255, 0, 255, 0.1);
+    z-index: 10;
+}
+
+.start-screen h2,
+.game-over-screen h2 {
+    font-size: 2rem;
+    color: #ff00ff;
+    text-shadow: 0 0 20px #ff00ff;
+    margin-bottom: 20px;
+}
+
+.start-screen p,
+.game-over-screen p {
+    color: #00ffff;
+    margin-bottom: 30px;
+    font-size: 1.1rem;
+}
+
+.btn {
+    background: linear-gradient(135deg, #ff00ff, #00ffff);
+    border: none;
+    padding: 15px 40px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #0a0a0a;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 20px rgba(255, 0, 255, 0.5);
+    font-family: 'Courier New', monospace;
+}
+
+.btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 30px rgba(255, 0, 255, 0.8);
+}
+
+.btn:active {
+    transform: scale(0.95);
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Mobile Controls */
+.mobile-controls {
+    display: none;
+    margin-top: 20px;
+    gap: 10px;
+    flex-direction: column;
+    align-items: center;
+}
+
+.control-row {
+    display: flex;
+    gap: 10px;
+}
+
+.control-btn {
+    width: 60px;
+    height: 60px;
+    background: rgba(255, 0, 255, 0.2);
+    border: 2px solid #ff00ff;
+    border-radius: 10px;
+    color: #00ffff;
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 0 10px rgba(255, 0, 255, 0.3);
+}
+
+.control-btn:active {
+    background: rgba(255, 0, 255, 0.5);
+    box-shadow: 0 0 20px rgba(255, 0, 255, 0.6);
+    transform: scale(0.95);
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .title {
+        font-size: 2rem;
+        letter-spacing: 4px;
+    }
+
+    #gameCanvas {
+        width: 90vw;
+        height: 90vw;
+        max-width: 400px;
+        max-height: 400px;
+    }
+
+    .mobile-controls {
+        display: flex;
+    }
+
+    .start-screen,
+    .game-over-screen {
+        width: 80%;
+        padding: 30px 20px;
+    }
+
+    .score-container {
+        gap: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .title {
+        font-size: 1.5rem;
+    }
+
+    .score,
+    .high-score {
+        font-size: 1.5rem;
+    }
+
+    .control-btn {
+        width: 50px;
+        height: 50px;
+        font-size: 1.2rem;
+    }
+}
